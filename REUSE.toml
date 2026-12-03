@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # REUSE (https://reuse.software) metadata for files that cannot carry a
@@ -8,7 +8,7 @@
 
 version = 1
 SPDX-PackageName = "pain001-sdk-go"
-SPDX-PackageSupplier = "Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-PackageSupplier = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/pain001-sdk-go"
 
 # Every file: the project's copyright and dual licence. "aggregate" adds
@@ -16,7 +16,7 @@ SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/pain001-sdk
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
 # The Developer Certificate of Origin is the Linux Foundation's text,
