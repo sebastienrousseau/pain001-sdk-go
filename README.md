@@ -62,7 +62,7 @@
 ### As a Go library
 
 ```sh
-go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.91
+go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.92
 ```
 
 The module uses the Go standard library only: `go get` adds one line to

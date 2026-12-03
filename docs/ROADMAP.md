@@ -7,6 +7,12 @@ out of scope. Versions move in `0.0.1` steps in lockstep with the
 pain001 suite; the maintainer opens each release, so nothing here is a
 date.
 
+## 0.0.92 (this release)
+
+- In lockstep with pain001 0.0.92: CI tests against it once core
+  0.0.92 is on PyPI, and the vendored conformance kit matches its
+  `conformance/`.
+
 ## 0.0.91 (released 2026-11-25)
 
 - In lockstep with pain001 0.0.91: CI tests against it, and the
