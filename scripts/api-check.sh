@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # API-breakage check: gorelease compares the exported API of HEAD with
-# the last release tag before this version and fails on an incompatible
+# the last release tag before this version (or this version's own tag
+# once it is released and HEAD has moved on) and fails on an incompatible
 # change. Versions move in 0.0.1 steps (AGENTS.md), so an intentional
 # break ships in a patch release; it passes only when the CHANGELOG's
 # top section says so in a line containing "Breaking:". Until the first
@@ -20,7 +21,14 @@ cd "$(dirname "$0")/.."
 GORELEASE="golang.org/x/exp/cmd/gorelease@v0.0.0-20261113113407-e3970619a1a4"
 
 version="v$(sed -n 's/^const Version = "\(.*\)"$/\1/p' version.go)"
-base="$(git tag --list 'v*' --sort=-version:refname | grep -vx "$version" | head -n 1 || true)"
+# Once $version is tagged and HEAD has moved past it (the next release
+# branch before its version bump), that tag is the last release.
+tagged="$(git rev-list -n 1 "refs/tags/$version" 2>/dev/null || true)"
+if [ -n "$tagged" ] && [ "$tagged" != "$(git rev-parse HEAD)" ]; then
+  base="$version"
+else
+  base="$(git tag --list 'v*' --sort=-version:refname | grep -vx "$version" | head -n 1 || true)"
+fi
 if [ -z "$base" ]; then
   echo "api-check: no release tag before $version; nothing to compare"
   exit 0
