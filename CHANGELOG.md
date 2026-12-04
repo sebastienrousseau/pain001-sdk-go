@@ -19,6 +19,15 @@ and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
   The v0.0.92 Release run stopped at that check, so 0.0.92 has no
   GitHub release; this release is the next to publish.
 
+### Fixed
+
+- `scripts/api-check.sh` compares HEAD with this version's own tag once
+  that version is released and HEAD has moved past it. Between a
+  release and the next version bump it compared with the tag before,
+  which gorelease refuses ("Cannot suggest a release version") since
+  that is no longer the latest, so the API-breakage check failed on
+  every change.
+
 ## [0.0.92] - 2026-12-03
 
 Release 0.0.92 in lockstep with the pain001 suite. The vendored
