@@ -7,6 +7,13 @@ out of scope. Versions move in `0.0.1` steps in lockstep with the
 pain001 suite; the maintainer opens each release, so nothing here is a
 date.
 
+## 0.0.93 (released 2026-12-04)
+
+- In lockstep with pain001 0.0.93: CI tests against it, and the
+  vendored conformance kit matches its `conformance/`.
+- `KEYS.asc` trusts the key that signed the v0.0.92 tag, so the
+  release workflow's tag check passes again.
+
 ## 0.0.92 (released 2026-12-03)
 
 - In lockstep with pain001 0.0.92: CI tests against it, and the
