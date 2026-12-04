@@ -13,11 +13,11 @@ pre-`1.0`, only the latest `0.0.x` receives fixes.
 
 | Version | Status | Receives fixes? |
 | :--- | :--- | :--- |
-| 0.0.92 | Current | Yes |
-| 0.0.91 | Prior | No |
+| 0.0.93 | Current | Yes |
+| 0.0.92 | Prior | No |
 
 The client is tested against the pain001 server pinned in
-`ci/server-requirements.in` (0.0.92, the latest released server).
+`ci/server-requirements.in` (0.0.93, the latest released server).
 
 ## Read first
 
