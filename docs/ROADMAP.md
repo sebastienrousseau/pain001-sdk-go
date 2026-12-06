@@ -7,6 +7,11 @@ out of scope. Versions move in `0.0.1` steps in lockstep with the
 pain001 suite; the maintainer opens each release, so nothing here is a
 date.
 
+## 0.0.95 (released 2026-12-06)
+
+- In lockstep with pain001 0.0.95: CI tests against it, and the
+  vendored conformance kit matches its `conformance/`. No other change.
+
 ## 0.0.94 (released 2026-12-05)
 
 - In lockstep with pain001 0.0.94: CI tests against it, and the
