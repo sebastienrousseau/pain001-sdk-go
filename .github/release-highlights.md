@@ -7,5 +7,5 @@ scripts/release-notes.sh. Two to four bullets, each
 Rewrite it in the release-preparation commit of every version.
 -->
 
-* **In lockstep with pain001 0.0.94**: CI runs the client against a live pain001 0.0.94 server, and the vendored conformance kit, unchanged since 0.0.90, matches core's byte for byte.
-* **Same API as 0.0.93**: only the version constant, and with it the `User-Agent`, changed in the Go source, so code written against 0.0.93 builds unchanged.
+* **In lockstep with pain001 0.0.95**: CI runs the client against a live pain001 0.0.95 server, and the vendored conformance kit, unchanged since 0.0.90, matches core's byte for byte.
+* **Same API as 0.0.94**: only the version constant, and with it the `User-Agent`, changed in the Go source, so code written against 0.0.94 builds unchanged.

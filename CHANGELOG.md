@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [0.0.95] - 2026-12-06
+
+Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in
+this module beyond the version. The vendored conformance kit is
+unchanged: core's `conformance/` is identical between 0.0.94 and
+0.0.95. CI runs against the pain001 0.0.95 server, pinned in
+`ci/server-requirements.in`.
+
 ## [0.0.94] - 2026-12-05
 
 Release 0.0.94 in lockstep with the pain001 suite. Nothing changed in
