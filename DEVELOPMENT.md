@@ -43,6 +43,7 @@ runs `make check` once to warm the module cache.
 | `markdownlint` (Docs lint) | `make docs-lint` |
 | `REUSE lint` (Docs lint) | `make docs-lint` |
 | `manual (mkdocs --strict)` (Docs) | `make docs` |
+| `Every family publication agrees` (Suite Consistency, daily) | `make ecosystem-check` in a pain001 checkout (network) |
 | `CodeQL`, `OpenSSF Scorecard`, `DCO` | GitHub only; sign off every commit with `git commit -s` |
 
 `make check` is the single local gate: versions, gofmt, vet,
