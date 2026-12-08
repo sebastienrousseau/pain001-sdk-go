@@ -27,6 +27,10 @@ unchanged: core's `conformance/` is identical between 0.0.95 and
 
 ### Changed
 
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. It signed the v0.0.96 tag, and the
+  release workflow's tag check failed with "No principal matched".
 - The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
   #22).
 
