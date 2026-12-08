@@ -18,6 +18,13 @@
 # on the tag: the release is edited and its assets replaced, and the
 # proxy request is idempotent.
 #
+# Backfill: run it by hand with `tag` set (and dry_run off) to release
+# an existing tag whose own run cannot pass, for instance after
+# proxy.golang.org cached the version first and gorelease then refuses
+# it as "already exists". The jobs check out that tag's tree but run
+# this workflow from the default branch; the API check is replaced by a
+# check that the proxy recorded exactly the tag's commit.
+#
 # release and publish run in the `release` environment, so a required
 # reviewer there gates them. See DEVELOPMENT.md, "Releasing".
 name: Release
@@ -31,6 +38,10 @@ on:
         description: "Build and print the release, publish nothing"
         type: boolean
         default: true
+      tag:
+        description: "Backfill: release this existing tag (e.g. v0.0.96) with this workflow"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -41,6 +52,9 @@ concurrency:
 
 env:
   MODULE: github.com/sebastienrousseau/pain001-sdk-go
+  # The tag being released: the pushed tag, or the backfill input.
+  TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name || '') }}
+  BACKFILL: ${{ inputs.tag != '' && github.event_name == 'workflow_dispatch' }}
 
 jobs:
   build:
@@ -54,6 +68,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.ref }}
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
@@ -66,9 +81,8 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing pain001-sdk-go $version"
       - name: Check the tag (annotated, signed, named, matching every file)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: env.TAG != ''
         env:
-          TAG: ${{ github.ref_name }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
@@ -80,12 +94,20 @@ jobs:
           git verify-tag "$TAG"
           TAG="$TAG" scripts/verify-release-versions --release
       - name: Check the versions (dry run)
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: env.TAG == ''
         run: scripts/verify-release-versions
       - name: Tests at 100% coverage
         run: make build test
       - name: API-breakage check against the last tag
+        if: env.BACKFILL != 'true'
         run: scripts/api-check.sh
+      - name: "Backfill: the module proxy holds exactly this commit"
+        if: env.BACKFILL == 'true'
+        run: |
+          set -euo pipefail
+          recorded="$(curl -fsS "https://proxy.golang.org/$MODULE/@v/$TAG.info" | jq -r .Origin.Hash)"
+          test "$recorded" = "$(git rev-parse HEAD)" || { echo "::error::proxy.golang.org records $TAG at $recorded, not $(git rev-parse HEAD)"; exit 1; }
+          echo "proxy.golang.org records $TAG at $recorded; the version is immutable, so the API check is moot"
       - name: Build the source archive, SBOM and SHA256SUMS
         run: scripts/release-artifacts.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -107,6 +129,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.ref }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
@@ -128,7 +151,7 @@ jobs:
   release:
     name: GitHub release with provenance
     needs: [build, notes]
-    if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || inputs.dry_run == false)
+    if: (startsWith(github.ref, 'refs/tags/v') || inputs.tag != '') && (github.event_name == 'push' || inputs.dry_run == false)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -152,7 +175,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
           TITLE: pain001-sdk-go ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
@@ -166,7 +188,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
           TITLE: pain001-sdk-go ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
@@ -182,7 +203,7 @@ jobs:
   publish:
     name: publish to proxy.golang.org
     needs: [build, release]
-    if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || inputs.dry_run == false)
+    if: (startsWith(github.ref, 'refs/tags/v') || inputs.tag != '') && (github.event_name == 'push' || inputs.dry_run == false)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -192,8 +213,6 @@ jobs:
           go-version: "1.27"
           cache: false
       - name: Warm the module proxy and check the checksum database
-        env:
-          TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
