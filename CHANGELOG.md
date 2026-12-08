@@ -6,6 +6,25 @@ All notable changes to this project are documented in this file. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [Unreleased]
+
+### Changed
+
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. It signed the first v0.0.96 tag,
+  which the release workflow's tag check refused with "No principal
+  matched"; v0.0.96 was re-signed on the same commit with a key the
+  tagged `KEYS.asc` lists.
+- The release workflow can backfill an existing tag: run it by hand
+  with `tag` set and `dry_run` off. It checks out the tag's tree, runs
+  the tag check, tests and artifacts, and replaces the API check with a
+  check that proxy.golang.org recorded exactly the tag's commit.
+  v0.0.96 needed it: the proxy cached the version before its release
+  run, and gorelease then refused it as "already exists".
+  `scripts/api-check.sh` makes the same check first, so a tag run
+  repeated after the proxy caches the version passes.
+
 ## [0.0.96] - 2026-12-08
 
 Release 0.0.96 in lockstep with the pain001 suite. The Go source is
@@ -27,10 +46,6 @@ unchanged: core's `conformance/` is identical between 0.0.95 and
 
 ### Changed
 
-- `KEYS.asc` trusts the maintainer's second Secretive key on
-  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
-  `.github/allowed_signers` does. It signed the v0.0.96 tag, and the
-  release workflow's tag check failed with "No principal matched".
 - The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
   #22).
 

@@ -164,11 +164,19 @@ the `feat/v<version>` branch and published from a tag:
    asking proxy.golang.org for the tag and checking sum.golang.org.
    Re-running it on the tag is safe: the release is edited and its
    assets replaced.
+5. **Backfill**, only if the tag's own run cannot pass (its workflow
+   and scripts are fixed at the tagged commit): run the Release
+   workflow by hand from main with `tag` set to the existing tag and
+   `dry_run` off. The jobs check out that tag's tree and run main's
+   workflow; the API check becomes a check that proxy.golang.org
+   recorded exactly the tag's commit.
 
 The API-breakage check (`scripts/api-check.sh`, gorelease) compares
 HEAD with the last tag before this version. An intentional break must
 be called out in the CHANGELOG's top section with a `Breaking:` line.
-Until the first tag it is a no-op that says so.
+Until the first tag it is a no-op that says so. Once proxy.golang.org
+has cached the version at HEAD, the version is immutable and gorelease
+refuses it as "already exists", so the check says so and passes.
 
 ### Settings the maintainer creates once
 

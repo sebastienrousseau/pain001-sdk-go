@@ -33,6 +33,14 @@ if [ -z "$base" ]; then
   echo "api-check: no release tag before $version; nothing to compare"
   exit 0
 fi
+# Once proxy.golang.org has cached this version, gorelease refuses it
+# as "already exists" and the version is immutable anyway. If the proxy
+# recorded exactly this commit, there is nothing left to check.
+recorded="$(curl -fsS "https://proxy.golang.org/github.com/sebastienrousseau/pain001-sdk-go/@v/$version.info" 2>/dev/null | sed -n 's/.*"Hash":"\([0-9a-f]*\)".*/\1/p' || true)"
+if [ -n "$recorded" ] && [ "$recorded" = "$(git rev-parse HEAD)" ]; then
+  echo "api-check: proxy.golang.org already records $version at HEAD ($recorded); the version is immutable, nothing to compare"
+  exit 0
+fi
 echo "api-check: comparing HEAD with $base"
 if report="$(go run "$GORELEASE" -base="$base" 2>&1)"; then
   echo "$report"
