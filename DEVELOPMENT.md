@@ -43,6 +43,7 @@ runs `make check` once to warm the module cache.
 | `markdownlint` (Docs lint) | `make docs-lint` |
 | `REUSE lint` (Docs lint) | `make docs-lint` |
 | `manual (mkdocs --strict)` (Docs) | `make docs` |
+| `Every family publication agrees` (Suite Consistency, daily) | `make ecosystem-check` in a pain001 checkout (network) |
 | `CodeQL`, `OpenSSF Scorecard`, `DCO` | GitHub only; sign off every commit with `git commit -s` |
 
 `make check` is the single local gate: versions, gofmt, vet,
@@ -154,7 +155,7 @@ the `feat/v<version>` branch and published from a tag:
    notes, and publishes nothing.
 3. **Tag** the merged release commit on main with a signed annotated
    tag whose message is exactly `pain001-sdk-go v<version>`:
-   `git tag -s -m "pain001-sdk-go v0.0.95" v0.0.95 && git push origin v0.0.95`.
+   `git tag -s -m "pain001-sdk-go v0.0.96" v0.0.96 && git push origin v0.0.96`.
 4. **The workflow** verifies the tag (annotated, signed by a key in
    `KEYS.asc`, message, every version restatement), builds the source
    archive, the CycloneDX SBOM and `SHA256SUMS`, attests their build

@@ -6,6 +6,30 @@ All notable changes to this project are documented in this file. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [0.0.96] - 2026-12-08
+
+Release 0.0.96 in lockstep with the pain001 suite. The Go source is
+unchanged beyond the version. The vendored conformance kit is
+unchanged: core's `conformance/` is identical between 0.0.95 and
+0.0.96. CI runs against the pain001 0.0.96 server, pinned in
+`ci/server-requirements.in`; its lock also moves uvicorn 0.54.0 to
+0.56.0, since core 0.0.96's `api` extra requires `uvicorn >= 0.55.0`.
+
+### Added
+
+- Suite Consistency (`.github/workflows/suite-consistency.yml`), the
+  workflow every other pain001 family repository already carries. It
+  runs the core's ecosystem check, pinned at `54a865e` (the pain001
+  0.0.96 release), daily and on dispatch, and fails when a family
+  publication (signed release, checksums, registry package, image or
+  website) is missing or disagrees with the suite version. Rendered by
+  pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
+### Changed
+
+- The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
+  #22).
+
 ## [0.0.95] - 2026-12-06
 
 Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in
