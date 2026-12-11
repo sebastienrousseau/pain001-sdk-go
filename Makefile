@@ -10,14 +10,30 @@ GOCYCLO     := github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0
 GOCOGNIT    := github.com/uudashr/gocognit/cmd/gocognit@v1.3.0
 GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@v1.9.0
 
-.PHONY: check versions fmt-check fmt vet staticcheck complexity vulncheck build test conformance examples bench regression docs docs-lint fuzz demo
+.PHONY: check versions dependency-check readme-check doc-check linkcheck reproducible fmt-check fmt vet staticcheck complexity vulncheck build test conformance examples bench regression docs docs-lint fuzz demo
 
-check: versions fmt-check vet staticcheck complexity vulncheck build test conformance
+check: versions dependency-check readme-check doc-check linkcheck fmt-check vet staticcheck complexity vulncheck build test conformance
 
 # Every file that restates the version agrees with version.go, and the
 # server pin agrees with its lock (scripts/verify-release-versions).
 versions:
 	scripts/verify-release-versions
+
+dependency-check:
+	python3 -I scripts/dependency-gate.py
+
+readme-check:
+	scripts/readme-check.sh
+	scripts/readme-snippets.sh
+
+doc-check:
+	python3 -I scripts/check-doc-comments.py
+
+linkcheck:
+	python3 -I scripts/check-links.py
+
+reproducible:
+	scripts/check-reproducible.sh
 
 fmt-check:
 	@out="$$(gofmt -l .)"; if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi
@@ -45,8 +61,7 @@ vulncheck:
 # 60 lines per function and 500 per file, halstead_test.go a Halstead
 # difficulty of 30.
 complexity:
-	go run $(GOCYCLO) -over 10 .
-	go run $(GOCOGNIT) -over 15 .
+	python3 -I scripts/check-complexity.py --gocyclo $(GOCYCLO) --gocognit $(GOCOGNIT)
 
 build:
 	go build ./...
@@ -94,6 +109,8 @@ docs:
 # and codespell and reuse from ci/lint-requirements.txt on PATH.
 docs-lint:
 	npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+	scripts/readme-check.sh
+	python3 -I scripts/check-links.py
 	codespell
 	reuse lint
 

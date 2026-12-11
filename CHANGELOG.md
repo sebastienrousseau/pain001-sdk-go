@@ -6,10 +6,34 @@ All notable changes to this project are documented in this file. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
 
-## [Unreleased]
+## [0.0.97] - 2026-12-11
+
+Release 0.0.97 in lockstep with the pain001 suite. The exported Go API
+is unchanged beyond `Version` (`0.0.97`). CI runs against the latest
+published `pain001` 0.0.96 server (`ci/server-requirements.in`).
+
+### Added
+
+- Tier L3 compliance manifest (`.compliance.yml`), Unix `PREFIX`/`DESTDIR`
+  install contract (`GNUmakefile`), `pkg/` distribution and SLSA
+  verification guides (`pkg/README.md`, `pkg/VERIFY.md`), and
+  [`docs/MIGRATION.md`](https://github.com/sebastienrousseau/pain001-sdk-go/blob/main/docs/MIGRATION.md).
+- ClusterFuzzLite PR fuzzing (`.clusterfuzzlite/` and
+  `.github/workflows/cflite-pr.yml`) in `code-change` mode over all five
+  Go fuzz targets.
+- Reproducible build verification (`make reproducible` and
+  `scripts/check-reproducible.sh`), committed complexity and dependency
+  baselines (`scripts/complexity-baseline.json`,
+  `dependency-baseline.json`), README template and Quick Start snippet
+  checks (`scripts/readme-check.sh`, `scripts/readme-snippets.sh`),
+  exported doc-comment check (`scripts/check-doc-comments.py`), and
+  intra-repository link checking (`scripts/check-links.py`).
 
 ### Changed
 
+- `README.md` serves the visual demo GIF from `cloudcdn.pro`, adds the
+  minimum-toolchain policy matrix in `## Requirements`, and links the
+  family implementation plan and migration guide.
 - `KEYS.asc` trusts the maintainer's second Secretive key on
   rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
   `.github/allowed_signers` does. It signed the first v0.0.96 tag,

@@ -39,6 +39,12 @@ jobs:
       - name: Markdown style (markdownlint-cli2)
         run: npx --yes markdownlint-cli2@0.23.3 "**/*.md"
 
+      - name: README template check
+        run: scripts/readme-check.sh
+
+      - name: Intra-repository linkcheck
+        run: make linkcheck
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

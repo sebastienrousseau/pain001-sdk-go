@@ -60,6 +60,7 @@ nav:
   - Guide:
       - Using the client: guide.md
       - Examples: examples.md
+      - Migration: MIGRATION.md
       - API reference (pkg.go.dev): https://pkg.go.dev/github.com/sebastienrousseau/pain001-sdk-go
   - Design:
       - Architecture: ARCHITECTURE.md

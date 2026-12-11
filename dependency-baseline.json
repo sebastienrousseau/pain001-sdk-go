@@ -1,0 +1,36 @@
+{
+  "actions": [
+    "actions/attest-build-provenance",
+    "actions/checkout",
+    "actions/configure-pages",
+    "actions/deploy-pages",
+    "actions/download-artifact",
+    "actions/setup-go",
+    "actions/setup-node",
+    "actions/setup-python",
+    "actions/upload-artifact",
+    "actions/upload-pages-artifact",
+    "github/codeql-action/analyze",
+    "github/codeql-action/init",
+    "github/codeql-action/upload-sarif",
+    "google/clusterfuzzlite/actions/build_fuzzers",
+    "google/clusterfuzzlite/actions/run_fuzzers",
+    "ossf/scorecard-action",
+    "sebastienrousseau/pain001/.github/actions/check-ecosystem"
+  ],
+  "gomod": [],
+  "images": [
+    "gcr.io/oss-fuzz-base/base-builder-go",
+    "mcr.microsoft.com/devcontainers/go"
+  ],
+  "tools": [
+    "github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod",
+    "github.com/fzipp/gocyclo/cmd/gocyclo",
+    "github.com/uudashr/gocognit/cmd/gocognit",
+    "golang.org/x/exp/cmd/gorelease",
+    "golang.org/x/vuln/cmd/govulncheck",
+    "honnef.co/go/tools/cmd/staticcheck",
+    "local",
+    "markdownlint-cli2"
+  ]
+}
