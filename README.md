@@ -178,7 +178,7 @@ publishes and every client vendors. New to the format?
 | [`pain001-plugin-template`][template] | Cookiecutter plugin scaffold | Develop an external loader or validator |
 | [`pain001-fast`][fast] | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
 | [`pain001.com`][site] | Website and browser demo | Browse documentation and try the library |
-| **`pain001-sdk-go`** | **Typed Go client for the REST API** | **Call the REST API from Go services** |
+| **[`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go)** | **Typed Go client for the REST API** | **Call the REST API from Go services** |
 | [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
 | [`pain001-sdk-rust`][rust] | Typed Rust client for the REST API | Call the REST API from Rust programs |
 | [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
