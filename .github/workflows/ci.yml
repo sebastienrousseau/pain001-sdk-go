@@ -34,6 +34,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - name: Static gates, complexity, dependency baseline and doc warnings
         run: make versions dependency-check doc-check fmt-check vet staticcheck complexity
@@ -58,6 +59,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make vulncheck
 
@@ -77,6 +79,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+          check-latest: true
           cache: false
       - run: make build test
 
@@ -94,6 +97,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make fuzz FUZZTIME=30s
       - name: Failing inputs
@@ -118,6 +122,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: scripts/api-check.sh
 
@@ -139,6 +144,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
+          check-latest: true
           cache: false
       - run: make regression
 

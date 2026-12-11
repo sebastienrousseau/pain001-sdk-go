@@ -17,7 +17,7 @@ published `pain001` 0.0.96 server (`ci/server-requirements.in`).
 - Tier L3 compliance manifest (`.compliance.yml`), Unix `PREFIX`/`DESTDIR`
   install contract (`GNUmakefile`), `pkg/` distribution and SLSA
   verification guides (`pkg/README.md`, `pkg/VERIFY.md`), and
-  [`docs/MIGRATION.md`](docs/MIGRATION.md).
+  [`docs/MIGRATION.md`](https://github.com/sebastienrousseau/pain001-sdk-go/blob/main/docs/MIGRATION.md).
 - ClusterFuzzLite PR fuzzing (`.clusterfuzzlite/` and
   `.github/workflows/cflite-pr.yml`) in `code-change` mode over all five
   Go fuzz targets.
