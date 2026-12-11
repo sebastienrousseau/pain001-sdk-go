@@ -59,3 +59,12 @@ updates:
     labels:
       - "dependencies"
       - "automated"
+
+  - package-ecosystem: "docker"
+    directory: "/.clusterfuzzlite"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "automated"

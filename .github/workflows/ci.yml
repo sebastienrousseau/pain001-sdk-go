@@ -35,7 +35,14 @@ jobs:
         with:
           go-version: "1.27"
           cache: false
-      - run: make versions fmt-check vet staticcheck complexity
+      - name: Static gates, complexity, dependency baseline and doc warnings
+        run: make versions dependency-check doc-check fmt-check vet staticcheck complexity
+      - name: README template, install snippet and Quick Start compile check
+        run: make readme-check
+      - name: GNUmakefile DESTDIR install smoke check
+        run: make -f GNUmakefile install-smoke
+      - name: Reproducible build verification
+        run: make reproducible
 
   vulncheck:
     name: govulncheck (dependency advisories)
@@ -74,7 +81,7 @@ jobs:
       - run: make build test
 
   fuzz:
-    name: fuzz response decoding (30s per target)
+    name: fuzz response decoding and seed corpus (30s per target)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Each target in fuzz_test.go runs for 30 seconds against arbitrary
@@ -134,3 +141,17 @@ jobs:
           go-version: "1.27"
           cache: false
       - run: make regression
+
+  devcontainer:
+    name: devcontainer image smoke build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify devcontainer base image with docker build
+        run: |
+          set -euo pipefail
+          img="$(python3 -I -c 'import json, re, pathlib; raw = re.sub(r"(?m)^\s*//.*$", "", pathlib.Path(".devcontainer/devcontainer.json").read_text()); print(json.loads(raw)["image"])')"
+          printf 'FROM %s\nRUN go version\n' "$img" | docker build -t pain001-sdk-go-devcontainer -

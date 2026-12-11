@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-sdk-go/main/.github/demo.gif" alt="A terminal running the client's live tests for Health, Validate, Generate and Check against a local pain001 server, then examples/basic writing a five-transaction pain.001.001.09 file from the conformance fixture and printing its group header" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-go/v1/images/demo-0.0.97.gif" alt="A terminal running the client's live tests for Health, Validate, Generate and Check against a local pain001 server, then examples/basic writing a five-transaction pain.001.001.09 file from the conformance fixture and printing its group header" width="100%" />
 </p>
 
 ---
@@ -62,12 +62,19 @@
 ### As a Go library
 
 ```sh
-go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.96
+go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.97
 ```
 
 The module uses the Go standard library only: `go get` adds one line to
-your `go.mod` and nothing to your `go.sum` beyond this module. It needs
-a running pain001 server to talk to:
+your `go.mod` and nothing to your `go.sum` beyond this module. Pure Go
+with `CGO_ENABLED=0`, it compiles directly into static binaries
+(including Linux `musl` and `scratch` targets) inside your Go
+application. Because this repository is a library and ships no CLI
+executable, there are no standalone binaries, shell completions,
+manpage, runtime container image or Repology-tracked distribution
+packages ([`docs/packaging.md`](docs/packaging.md),
+[`pkg/README.md`](pkg/README.md)). It needs a running pain001 server to
+talk to:
 
 ```sh
 pip install 'pain001[api]'
@@ -77,6 +84,12 @@ pain001 serve --host 127.0.0.1 --port 8000
 ---
 
 ## Requirements
+
+| Component | Minimum toolchain | CI matrix | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| Go toolchain | Go 1.26 (`go.mod` floor) | Go 1.26 and Go 1.27 on Ubuntu | Moves only when the older of the two Go-team-supported releases leaves upstream support ([`docs/POLICIES.md`](docs/POLICIES.md#minimum-go-toolchain)) |
+| pain001 server | `pain001` 0.0.85+ (0.0.87+ for `422` refusals) | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
+| Platforms | Pure Go, no `cgo` | Linux (`amd64`), verified locally on macOS (`arm64`) | Any OS and architecture Go targets, including `musl` static builds |
 
 - **Go 1.26 or newer.** CI tests Go 1.26 and 1.27, the two releases the
   Go team supports; the floor moves when 1.26 leaves support
@@ -352,8 +365,11 @@ in the `Authorization` header. Response bodies are capped at 64 MiB and
 every call has a deadline. Use HTTPS for any server that is not on
 loopback. The module has no dependencies outside the Go standard
 library; govulncheck, CodeQL and OpenSSF Scorecard run in CI, actions
-are pinned by commit SHA, and every file is REUSE-compliant. Five fuzz
-targets run for 30 seconds each on every push, and their crash
+are pinned by commit SHA, SLSA Build Level 2 provenance and CycloneDX
+SBOMs accompany every signed tag release, `dependency-baseline.json`
+holds third-party dependencies at zero, and every file is
+REUSE-compliant. Five fuzz targets run under ClusterFuzzLite on pull
+requests and for 30 seconds each on every push, and their crash
 regressions replay in every `go test`.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
@@ -367,9 +383,11 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 [Developer docs](DEVELOPMENT.md) ·
 [Family map](#the-pain001-sdk-go-ecosystem)
 
-Also: [Architecture](docs/ARCHITECTURE.md) ·
+Also: [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](docs/MIGRATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Decisions](docs/adr/README.md) · [Policies](docs/POLICIES.md) ·
 [Roadmap](docs/ROADMAP.md) · [Packaging](docs/packaging.md) ·
+[Release verification](pkg/VERIFY.md) ·
 [Conformance kit](conformance/README.md) · [Changelog](CHANGELOG.md) ·
 [Support](SUPPORT.md) · [Governance](GOVERNANCE.md) ·
 [Security](SECURITY.md) · [Agent rules](AGENTS.md)

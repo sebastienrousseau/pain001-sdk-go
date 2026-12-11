@@ -26,7 +26,8 @@ Each GitHub release also carries, for audit rather than installation:
 - `pain001-sdk-go-<version>.cdx.json`: a CycloneDX SBOM of the module,
   which lists the module and its (empty) dependency set;
 - `SHA256SUMS`: the SHA-256 of both;
-- a build-provenance attestation for each file, verifiable with
+- an SLSA Build Level 2 build-provenance attestation for each file,
+  verifiable with
   `gh attestation verify <file> --repo sebastienrousseau/pain001-sdk-go`.
 
 ## Licence
@@ -41,19 +42,33 @@ files that cannot carry a header, and `reuse lint` runs in CI.
 git clone https://github.com/sebastienrousseau/pain001-sdk-go
 cd pain001-sdk-go
 git config gpg.ssh.allowedSignersFile KEYS.asc
-git verify-tag v0.0.96
+git verify-tag v0.0.97
 sha256sum -c SHA256SUMS   # in a directory holding the downloaded assets
 ```
 
 `KEYS.asc` lists the maintainer's SSH signing keys in OpenSSH
 allowed-signers format.
 
-## Distribution packages
+## Reproducible builds and static binary linking
 
-Not applicable. Debian, Fedora, Homebrew and Nix package Go programs,
-and vendor Go libraries into each program's build from the module
-proxy rather than packaging them on their own; a library with no
-binary and no cgo has no distribution package to make. The
-minimum-toolchain policy (the two Go releases the Go team supports)
-and the empty dependency set are what a packager vendoring this module
-needs to know.
+`make reproducible` builds the release source archive and compiles the
+example programs twice in distinct output directories under a fixed
+`SOURCE_DATE_EPOCH` with `CGO_ENABLED=0 -trimpath -buildvcs=false`,
+verifying identical SHA-256 digests in CI. Because the module is pure Go
+with no `cgo`, callers can link it directly into static binaries
+(including Linux `musl` and `scratch` targets).
+
+## Distribution packages, containers, Repology and CLI artifacts
+
+Not packaged standalone:
+
+- **Distributions and Repology**: Debian, Fedora, Homebrew, AUR and Nix
+  package Go executables and vendor Go libraries into each program's
+  build from `proxy.golang.org`, so no standalone distro package exists
+  and Repology does not track one.
+- **Containers**: no runtime container image is published because this
+  repository is a library, not a server (`.devcontainer/` and
+  `.clusterfuzzlite/` are development and fuzzing containers only).
+- **Shell completions and manpages**: not generated because this module
+  ships no CLI binary (`GNUmakefile` installs documentation files under
+  `PREFIX`/`DESTDIR` only).

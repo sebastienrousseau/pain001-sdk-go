@@ -28,6 +28,15 @@ type fuzzSeed struct {
 	body   string
 }
 
+// fuzzRoundTrip lets a function act as an http.RoundTripper when
+// ClusterFuzzLite compiles fuzz_test.go without sibling *_test.go files.
+type fuzzRoundTrip func(*http.Request) (*http.Response, error)
+
+func (f fuzzRoundTrip) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+const fuzzRefusedRows = `{"success":false,"message":"Validation failed: 4/5 rows valid","filename":null,"xml":null,` +
+	`"validation_errors":[{"field":"$.currency","message":"'EURO' does not match '^[A-Z]{3}$'","value":"EURO"}],"scheme_violations":[]}`
+
 // responseSeeds are the responses the conformance kit's cases expect,
 // plus the shapes the client must survive from a misbehaving server.
 func responseSeeds(f *testing.F) []fuzzSeed {
@@ -47,7 +56,7 @@ func responseSeeds(f *testing.F) []fuzzSeed {
 		{400, `{"detail":"Row 1: debtor_lei is not a valid LEI (P001-E022)"}`},
 		{422, `{"detail":[{"loc":["body","message_type"],"msg":"Input should be 'pain.001.001.03'","type":"enum","input":"pain.999"}]}`},
 		{200, string(generated)},
-		{422, refusedRows},
+		{422, fuzzRefusedRows},
 		{422, `{"success":false,"message":"Scheme 'uk-chaps' validation failed","xml":null,"validation_errors":[],` +
 			`"scheme_violations":[{"rule":"UK-CHAPS-PURP","field":"purpose_code","severity":"error"}]}`},
 		{200, `{"message_type":"pain.001.001.09","passed":true,"errors":0,"warnings":0,"rungs":["xsd"],"findings":[]}`},
@@ -79,7 +88,7 @@ func fuzzStatus(n uint16) int {
 // fuzzClient returns a client whose transport answers every request
 // with status and body, without a network.
 func fuzzClient(status int, body []byte) *Client {
-	hc := &http.Client{Transport: roundTrip(func(r *http.Request) (*http.Response, error) {
+	hc := &http.Client{Transport: fuzzRoundTrip(func(r *http.Request) (*http.Response, error) {
 		return &http.Response{StatusCode: status, Header: http.Header{}, Request: r,
 			Body: io.NopCloser(bytes.NewReader(body))}, nil
 	})}
