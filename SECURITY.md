@@ -10,8 +10,8 @@ security fixes; older `0.0.x` versions do not.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| 0.0.97 | Current | Yes |
-| 0.0.96 | Prior | No |
+| 0.0.98 | Current | Yes |
+| 0.0.97 | Prior | No |
 
 ## Reporting a vulnerability
 

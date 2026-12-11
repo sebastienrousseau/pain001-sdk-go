@@ -6,6 +6,30 @@ All notable changes to this project are documented in this file. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [0.0.98] - 2026-12-11
+
+Release 0.0.98 in lockstep with the pain001 suite. The exported Go API
+is unchanged beyond `Version` (`0.0.98`). The vendored conformance kit
+is unchanged from `0.0.97`. CI runs against the latest published
+`pain001` 0.0.97 server (`ci/server-requirements.in`).
+
+### Changed
+
+- Version moves to `0.0.98` across `version.go`, `CITATION.cff`,
+  `SECURITY.md`, `SUPPORT.md`, `README.md`, `docs/index.md`,
+  `docs/MIGRATION.md`, `docs/packaging.md`, `pkg/VERIFY.md`, `KEYS.asc`,
+  `.github/ISSUE_TEMPLATE/bug_report.yml`, and `releases/v0.0.98.md`.
+- CI's conformance server pin moves from `pain001[api]==0.0.96` to
+  `pain001[api]==0.0.97` in `ci/server-requirements.in` and hash-locked
+  `ci/server-requirements.txt`.
+- `README.md` and `scripts/readme-check.sh` enforce the project-specific
+  `cloudcdn.pro/pain001-sdk-go` logo and `demo-0.0.98.gif`, list all 14
+  ecosystem components, point the user manual to
+  `https://sebastienrousseau.com/pain001-sdk-go/`, and include the
+  canonical author copyright line.
+- `.clusterfuzzlite/Dockerfile` updates `oss-fuzz-base/base-builder-go`
+  to digest `09aa2a0` (Dependabot #26).
+
 ## [0.0.97] - 2026-12-11
 
 Release 0.0.97 in lockstep with the pain001 suite. The exported Go API

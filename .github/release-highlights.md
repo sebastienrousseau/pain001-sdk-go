@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-* **Tier L3 compliance and supply-chain gates**: adds `.compliance.yml` (`L3`), `GNUmakefile` (`PREFIX`/`DESTDIR` contract), `pkg/` verification guides, reproducible build checks (`make reproducible`), complexity and dependency baselines (`scripts/complexity-baseline.json`, `dependency-baseline.json`), and `docs/MIGRATION.md`.
-* **Continuous PR fuzzing with ClusterFuzzLite**: wires `.clusterfuzzlite/` (digest-pinned OSS-Fuzz Go builder) and `.github/workflows/cflite-pr.yml` in `code-change` mode alongside native `go test` seed replay.
-* **In lockstep with pain001 0.0.97**: updates the module version and `User-Agent` to `0.0.97` with zero exported API changes from `0.0.96`.
+* **In lockstep with pain001 0.0.98**: updates the module version and `User-Agent` to `0.0.98` with zero exported API changes from `0.0.97`, and pins CI conformance testing against `pain001[api]==0.0.97`.
+* **Canonical README and documentation alignment**: serves the `pain001-sdk-go` logo and `demo-0.0.98.gif` from `cloudcdn.pro/pain001-sdk-go`, lists all 14 pain001 ecosystem components, links the live user manual at `sebastienrousseau.com/pain001-sdk-go`, and adds the canonical copyright footer.
+* **ClusterFuzzLite builder refresh**: updates `.clusterfuzzlite/Dockerfile` to the latest digest-pinned `oss-fuzz-base/base-builder-go` image.

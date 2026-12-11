@@ -8,7 +8,7 @@
 # stubs, not copied.
 site_name: pain001-sdk-go
 site_description: A typed Go client for the pain001 REST API.
-site_url: https://sebastienrousseau.github.io/pain001-sdk-go/
+site_url: https://sebastienrousseau.com/pain001-sdk-go/
 repo_url: https://github.com/sebastienrousseau/pain001-sdk-go
 repo_name: sebastienrousseau/pain001-sdk-go
 edit_uri: edit/main/docs/

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-sdk-go logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-sdk-go/v1/logos/pain001-sdk-go.svg" alt="pain001-sdk-go logo" width="128" />
 </p>
 
 <h1 align="center">pain001-sdk-go</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-sdk-go/v1/images/demo-0.0.97.gif" alt="A terminal running the client's live tests for Health, Validate, Generate and Check against a local pain001 server, then examples/basic writing a five-transaction pain.001.001.09 file from the conformance fixture and printing its group header" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-go/v1/images/demo-0.0.98.gif" alt="A terminal running the client's live tests for Health, Validate, Generate and Check against a local pain001 server, then examples/basic writing a five-transaction pain.001.001.09 file from the conformance fixture and printing its group header" width="100%" />
 </p>
 
 ---
@@ -62,7 +62,7 @@
 ### As a Go library
 
 ```sh
-go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.97
+go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.98
 ```
 
 The module uses the Go standard library only: `go get` adds one line to
@@ -88,14 +88,14 @@ pain001 serve --host 127.0.0.1 --port 8000
 | Component | Minimum toolchain | CI matrix | Toolchain policy |
 | :--- | :--- | :--- | :--- |
 | Go toolchain | Go 1.26 (`go.mod` floor) | Go 1.26 and Go 1.27 on Ubuntu | Moves only when the older of the two Go-team-supported releases leaves upstream support ([`docs/POLICIES.md`](docs/POLICIES.md#minimum-go-toolchain)) |
-| pain001 server | `pain001` 0.0.85+ (0.0.87+ for `422` refusals) | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
+| pain001 server | `pain001` 0.0.85+ (0.0.87+ for `422` refusals) | `pain001[api]==0.0.97` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
 | Platforms | Pure Go, no `cgo` | Linux (`amd64`), verified locally on macOS (`arm64`) | Any OS and architecture Go targets, including `musl` static builds |
 
 - **Go 1.26 or newer.** CI tests Go 1.26 and 1.27, the two releases the
   Go team supports; the floor moves when 1.26 leaves support
   ([policy](docs/POLICIES.md#minimum-go-toolchain)).
 - **A pain001 server**, 0.0.85 or newer, reachable over HTTP or HTTPS.
-  CI tests against pain001 0.0.96, pinned in `ci/server-requirements.in`.
+  CI tests against pain001 0.0.97, pinned in `ci/server-requirements.in`.
   The vendored conformance kit (kit 2) needs 0.0.87 for its refusal
   cases: before it, a refused `Generate` comes back as an error wrapping
   `ErrNoDocument` rather than a `*RefusalError`.
@@ -169,17 +169,20 @@ publishes and every client vendors. New to the format?
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [`pain001`][core] | Generates and validates ISO 20022 payment files; serves the REST API this client calls | The engine behind every client |
-| **`pain001-sdk-go`** | Typed Go client for the REST API | Go services that produce or check payment files |
-| [`pain001-sdk-java`][java] | Typed Java client for the REST API | JVM services |
-| [`pain001-sdk-rust`][rust] | Typed Rust client for the REST API | Rust services |
-| [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | .NET services |
-| [`pain001-sdk-cpp`][cpp] | Typed C++ client for the REST API | C and C++ systems |
-| [`pain001-mcp`][mcp] | MCP server exposing pain001 validation, generation and inspection | Agent workflows over payment files |
-| [`pain001-lsp`][lsp] | Language server for pain001 input files | Editor support |
-| [`pain001-loader-mt101`][mt101] | SWIFT MT101 text to pain.001 records | A treasury or ERP system still emits MT101 |
-| [`pain001-loader-xlsx`][xlsx] | Excel loader plugin for `.xlsx` / `.xlsm` | Payment batches kept in spreadsheets |
-| [`pain001-mockbank`][mockbank] | Synthetic SFTP bank-response test service | pain.002 replies in integration tests |
+| [`pain001`][core] | Generation, validation, CLI and REST API (`pain001 serve`) | The engine behind every client |
+| [`pain001-mcp`][mcp] | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`][lsp] | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001-loader-mt101`][mt101] | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| [`pain001-loader-xlsx`][xlsx] | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs |
+| [`pain001-mockbank`][mockbank] | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`][template] | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`][fast] | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`][site] | Website and browser demo | Browse documentation and try the library |
+| **`pain001-sdk-go`** | **Typed Go client for the REST API** | **Call the REST API from Go services** |
+| [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
+| [`pain001-sdk-rust`][rust] | Typed Rust client for the REST API | Call the REST API from Rust programs |
+| [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
+| [`pain001-sdk-cpp`][cpp] | Typed C++ client for the REST API | Call the REST API from C++ programs |
 
 ---
 
@@ -378,7 +381,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-[User manual](https://sebastienrousseau.github.io/pain001-sdk-go/) ·
+[User manual](https://sebastienrousseau.com/pain001-sdk-go/) ·
 [API reference](https://pkg.go.dev/github.com/sebastienrousseau/pain001-sdk-go) ·
 [Developer docs](DEVELOPMENT.md) ·
 [Family map](#the-pain001-sdk-go-ecosystem)
@@ -418,6 +421,8 @@ This project is dual-licensed under either:
 
 at your option.
 
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
+
 [core]: https://github.com/sebastienrousseau/pain001
 [java]: https://github.com/sebastienrousseau/pain001-sdk-java
 [rust]: https://github.com/sebastienrousseau/pain001-sdk-rust
@@ -428,3 +433,6 @@ at your option.
 [mt101]: https://github.com/sebastienrousseau/pain001-loader-mt101
 [xlsx]: https://github.com/sebastienrousseau/pain001-loader-xlsx
 [mockbank]: https://github.com/sebastienrousseau/pain001-mockbank
+[template]: https://github.com/sebastienrousseau/pain001-plugin-template
+[fast]: https://github.com/sebastienrousseau/pain001-fast
+[site]: https://pain001.com

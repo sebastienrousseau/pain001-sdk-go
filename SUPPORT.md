@@ -13,17 +13,17 @@ pre-`1.0`, only the latest `0.0.x` receives fixes.
 
 | Version | Status | Receives fixes? |
 | :--- | :--- | :--- |
-| 0.0.97 | Current | Yes |
-| 0.0.96 | Prior | No |
+| 0.0.98 | Current | Yes |
+| 0.0.97 | Prior | No |
 
 The client is tested against the pain001 server pinned in
-`ci/server-requirements.in` (0.0.96, the latest released server).
+`ci/server-requirements.in` (0.0.97, the latest released server).
 
 ## Read first
 
 - [README.md](https://github.com/sebastienrousseau/pain001-sdk-go/blob/main/README.md): install, quick start, every option and the
   example index.
-- The [user manual](https://sebastienrousseau.github.io/pain001-sdk-go/)
+- The [user manual](https://sebastienrousseau.com/pain001-sdk-go/)
   and the [API reference](https://pkg.go.dev/github.com/sebastienrousseau/pain001-sdk-go).
 - [`examples/`](https://github.com/sebastienrousseau/pain001-sdk-go/tree/main/examples): one runnable program per method, each run
   against a live server in CI.
