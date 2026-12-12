@@ -78,7 +78,7 @@ server to at least 0.0.87 to inspect structured refusal findings.
 ## Upgrading between `0.0.x` releases
 
 - Versions move in `0.0.1` lockstep with the `pain001` suite.
-- Update with `go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.97`.
+- Update with `go get github.com/sebastienrousseau/pain001-sdk-go@v0.0.98`.
 - While pre-`1.0`, any breaking change to exported Go identifiers is
   marked with a `Breaking:` entry in [`CHANGELOG.md`](https://github.com/sebastienrousseau/pain001-sdk-go/blob/main/CHANGELOG.md)
   and checked in CI by `gorelease` (`scripts/api-check.sh`).
